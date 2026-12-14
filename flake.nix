@@ -3,11 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    kixvim.url = "github.com:kix300/KixVim";
+    kixvim.url = "github:kix300/KixVim";
   };
 
   outputs =
-    { nixpkgs, ... }:
+    { nixpkgs, kixvim, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -35,6 +35,7 @@
       nixosConfigurations.ReNix = renix;
 
       apps.${system} = {
+        # nixos-rebuild build-image --flake .#ReNix --image-variant virtualbox
         # nix run .#vbox -- NOM
         vbox = mkApp "renix-vbox" [ ] ''
           				name=''${1:?usage: nix run .#vbox -- NOM}
@@ -43,6 +44,7 @@
           													VBoxManage snapshot "$name" take propre
           													'';
 
+        # nixos-rebuild build-image --flake .#ReNix --image-variant qemu
         # nix run .#virt -- NOM
         virt = mkApp "renix-virt" [ pkgs.virt-manager pkgs.libvirt ] ''
           name=''${1:?usage: nix run .#virt -- NOM}

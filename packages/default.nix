@@ -1,50 +1,45 @@
-{ config, pkgs, ... }:
-
-let
-pkgs = import nixpkgs {
-	inherit system;
-	config.allowUnfree = true; 
-};
-in
 {
-	environment.systemPackages = with pkgs; [
-		wireshark
-		tcpdump
-		mitmproxy
-		burpsuite
-		zeek
-		suricata
+  pkgs,
+  ...
+}:
+{
+  nixpkgs.config.allowUnfree = true;
+  environment.systemPackages = with pkgs; [
+    wireshark
+    tcpdump
+    mitmproxy
+    burpsuite
+    zeek
+    suricata
 
-		ghidra
-		radare2
-		cutter
-		binwalk
-		binutils
-		file
+    ghidra
+    radare2
+    cutter
+    binwalk
+    binutils
+    file
 
-		peframe
-		strace
-		ltrace
+    # peframe
+    strace
+    ltrace
 
-		yara
-		capa
+    yara
+    capa
 
-		python3
-		jq
-		curl
-		wget
-		hexedit
+    python3
+    jq
+    curl
+    wget
+    hexedit
 
-		btop
-		vim
-		nautilus
-		alacritty
-		fuzzel
-		wl-clipboard
-		swaybg
-		mako
-	];
+    btop
+    vim
+    nautilus
+    alacritty
+    fuzzel
+    wl-clipboard
+    swaybg
+    mako
+  ];
 
-
-	nixpkgs.config.allowUnfree = true;
 }
