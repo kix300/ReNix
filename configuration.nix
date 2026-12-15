@@ -26,6 +26,7 @@
   kixvim.enable = true;
 
   users = {
+    defaultUserShell = pkgs.fish;
     groups.admin = { };
     users = {
       renix = {
@@ -33,6 +34,7 @@
         extraGroups = [ "wheel" ];
         initialPassword = "renix";
         group = "admin";
+        shell = pkgs.fish;
       };
     };
   };
@@ -75,9 +77,6 @@
       enable = true;
     };
     firefox = {
-      enable = true;
-    };
-    nix-ld = {
       enable = true;
     };
   };
