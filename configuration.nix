@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  modulesPath,
+  ...
+}:
 {
   imports = [
     ./packages/default.nix
@@ -31,10 +36,28 @@
       };
     };
   };
+  nixpkgs.overlays = [
+    (final: prev: {
+      lkl = prev.lkl.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          				substituteInPlace tools/lkl/cptofs.c \
+          					--replace-fail "mem=100M" "mem=1024M"
+          			'';
+      });
+    })
+  ];
   image.modules.virtualbox = {
     virtualisation.diskSize = 20 * 1024; # en Mo
   };
   image.modules.qemu = {
+    imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+    boot.initrd.availableKernelModules = [
+      "virtio_blk"
+      "virtio_pci"
+      "virtio_scsi"
+      "ahci"
+      "sd_mod"
+    ];
     boot.growPartition = true;
     virtualisation.diskSize = 20 * 1024;
     services.qemuGuest.enable = true;
