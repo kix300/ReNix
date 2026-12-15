@@ -78,16 +78,25 @@
       enable = true;
     };
   };
-  virtualisation.vmVariant = {
-    virtualisation = {
-      memorySize = 4096;
-      cores = 4;
-      graphics = true;
-      qemu.options = [
-        "-vga none"
-        "-device virtio-vga"
-        "-display gtk,gl=off,grab-on-hover=on"
-      ];
+
+  virtualisation = {
+    virtualbox = {
+      guest = {
+        enable = true;
+        dragAndDrop = true;
+      };
+    };
+    vmVariant = {
+      virtualisation = {
+        memorySize = 4096;
+        cores = 4;
+        graphics = true;
+        qemu.options = [
+          "-vga none"
+          "-device virtio-vga"
+          "-display gtk,gl=off,grab-on-hover=on"
+        ];
+      };
     };
   };
 
