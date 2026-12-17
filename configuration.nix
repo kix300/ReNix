@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   modulesPath,
   ...
 }:
@@ -26,7 +25,6 @@
   kixvim.enable = true;
 
   users = {
-    defaultUserShell = pkgs.fish;
     groups.admin = { };
     users = {
       renix = {
@@ -34,7 +32,6 @@
         extraGroups = [ "wheel" ];
         initialPassword = "renix";
         group = "admin";
-        shell = pkgs.fish;
       };
     };
   };
@@ -49,7 +46,7 @@
     })
   ];
   image.modules.virtualbox = {
-    virtualisation.diskSize = 20 * 1024; # en Mo
+    virtualisation.diskSize = 60 * 1024; # en Mo
   };
   image.modules.qemu = {
     imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
@@ -70,9 +67,19 @@
     zoxide = {
       enable = true;
     };
+    git = {
+      enable = true;
+    };
     fish = {
       enable = true;
     };
+    bash.interactiveShellInit = ''
+      if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
+      then
+        shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
+        exec ${pkgs.fish}/bin/fish $LOGIN_OPTION
+      fi
+    '';
     yazi = {
       enable = true;
     };
