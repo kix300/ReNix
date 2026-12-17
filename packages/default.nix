@@ -34,7 +34,11 @@
 
     # --- Débogage dynamique ---
     gdb
-    pwndbg
+    # A faire dans un nix develop
+    # pwndbg-gdb
+    # nix shell github:pwndbg/pwndbg
+    # pwndbg-lldb
+    # nix shell github:pwndbg/pwndbg#pwndbg-lldb
     strace
     ltrace
     valgrind
